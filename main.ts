@@ -178,12 +178,12 @@ ellipse(195, 868, 52, 24, INK, -0.25);
 ellipse(835, 862, 52, 24, INK, 0.25);
 
 // Bells first (the cat will cover their inner halves), tilted and shaking.
-ellipse(218, 452, 96, 62, BELL_DARK, -0.55);
-ellipse(218, 444, 88, 54, BELL, -0.55);
-ellipse(806, 452, 96, 62, BELL_DARK, 0.55);
-ellipse(806, 444, 88, 54, BELL, 0.55);
-capsule(300, 505, 258, 462, 13, INK); // bell struts
-capsule(724, 505, 766, 462, 13, INK);
+ellipse(128, 478, 92, 60, BELL_DARK, -0.65);
+ellipse(128, 470, 84, 52, BELL, -0.65);
+ellipse(902, 512, 92, 60, BELL_DARK, 0.65);
+ellipse(902, 504, 84, 52, BELL, 0.65);
+capsule(268, 540, 180, 500, 13, INK); // bell struts
+capsule(760, 560, 852, 530, 13, INK);
 // The hammer between the bells, mid-ring.
 capsule(512, 468, 512, 408, 11, INK);
 circle(512, 398, 24, BELL);
@@ -199,40 +199,23 @@ for (let i = 0; i < 12; i++) {
   circle(512 + Math.cos(a) * 202, 690 + Math.sin(a) * 112, i % 3 === 0 ? 11 : 7, INK);
 }
 // Hands pointing up at wake-up time, straining.
-capsule(512, 690, 512, 592, 13, INK);
-capsule(512, 690, 612, 640, 10, INK);
+capsule(512, 690, 512, 606, 13, INK);
+capsule(512, 690, 586, 646, 10, INK);
 circle(512, 690, 17, CLOCK_RED);
 // Strained wavy mouth under the hands.
 for (let i = 0; i < 5; i++) {
   arc(452 + i * 30, 762, 16, 12, i % 2 ? 0 : Math.PI, i % 2 ? Math.PI : Math.PI * 2, 5, INK);
 }
 // Bulging eyes squeezed toward the cat above.
-circle(420, 632, 27, FLAG);
-circle(604, 632, 27, FLAG);
-circle(420, 618, 12, INK);
-circle(604, 618, 12, INK);
+circle(382, 668, 26, FLAG);
+circle(642, 668, 26, FLAG);
+circle(382, 654, 12, INK);
+circle(642, 654, 12, INK);
 
 // Sound arcs bursting from both bells.
-arc(218, 444, 128, 92, Math.PI * 0.55, Math.PI * 1.25, 9, SOUND);
-arc(218, 444, 168, 126, Math.PI * 0.6, Math.PI * 1.2, 9, SOUND);
-arc(806, 444, 128, 92, -Math.PI * 0.25, Math.PI * 0.45, 9, SOUND);
-arc(806, 444, 168, 126, -Math.PI * 0.2, Math.PI * 0.4, 9, SOUND);
-
-// Sweat drops flying off the clock.
-for (const [x, y, r] of [[252, 580, 15], [772, 580, 15], [300, 640, 11], [726, 640, 11]] as const) {
-  polygon([[x, y - r * 1.7], [x - r, y + r * 0.6], [x + r, y + r * 0.6]], SWEAT);
-  circle(x, y + r * 0.55, r, SWEAT);
-}
-
-// One arm waves a white flag; the other pushes uselessly at the cat.
-capsule(232, 700, 128, 596, 15, INK);
-circle(122, 590, 20, FLAG);
-capsule(122, 592, 96, 452, 7, rgb("#8a5a33")); // flag pole
-polygon([[96, 452], [196, 478], [96, 512]], FLAG);
-polygon([[96, 452], [196, 478], [96, 512]], FLAG);
-arc(146, 482, 34, 16, 0, Math.PI, 4, rgb("#d9dee8"));
-capsule(792, 700, 872, 606, 15, INK);
-circle(878, 598, 21, FLAG);
+arc(128, 470, 118, 88, Math.PI * 0.55, Math.PI * 1.3, 9, SOUND);
+arc(128, 470, 156, 120, Math.PI * 0.62, Math.PI * 1.22, 9, SOUND);
+arc(902, 504, 104, 80, -Math.PI * 0.3, Math.PI * 0.42, 9, SOUND);
 
 // ---- the cat, asleep on top ---------------------------------------------
 // Tail curling up on the left, tip flopped over.
@@ -249,7 +232,7 @@ for (const [x, y, r] of [[300, 330, 0.5], [405, 300, 0.25], [515, 292, 0], [620,
   capsule(x, y, x + Math.sin(r) * 46, y + 58, 13, CAT_DARK);
 }
 // Cream belly spilling over the clock face.
-ellipse(470, 528, 238, 104, CAT_CREAM, -0.03);
+ellipse(470, 540, 205, 82, CAT_CREAM, -0.03);
 
 // Hind paw dangling down the right side of the clock.
 capsule(742, 520, 768, 656, 40, CAT);
@@ -287,6 +270,27 @@ capsule(716, 428, 622, 408, 4, FLAG);
 capsule(716, 450, 626, 458, 4, FLAG);
 capsule(944, 428, 1006, 404, 4, FLAG);
 capsule(944, 450, 1008, 458, 4, FLAG);
+
+// Bell caps poke out in front of the cat's sides, still ringing.
+ellipse(102, 464, 72, 45, BELL_DARK, -0.65);
+ellipse(102, 457, 64, 38, BELL, -0.65);
+ellipse(928, 500, 72, 45, BELL_DARK, 0.65);
+ellipse(928, 493, 64, 38, BELL, 0.65);
+
+// Foreground: the clock's arms escape from under the cat. One waves a
+// white flag of surrender; the other pushes uselessly at the belly.
+capsule(238, 712, 118, 612, 15, INK);
+circle(112, 604, 20, FLAG);
+capsule(112, 606, 84, 438, 7, rgb("#8a5a33")); // flag pole
+polygon([[84, 438], [202, 466], [84, 504]], FLAG);
+arc(140, 472, 38, 17, 0, Math.PI, 4, rgb("#d9dee8"));
+capsule(786, 712, 884, 624, 15, INK);
+circle(890, 616, 21, FLAG);
+// Sweat drops flying off the squashed clock's rim.
+for (const [x, y, r] of [[222, 636, 16], [802, 650, 16], [262, 714, 12]] as const) {
+  polygon([[x, y - r * 1.7], [x - r, y + r * 0.6], [x + r, y + r * 0.6]], SWEAT);
+  circle(x, y + r * 0.55, r, SWEAT);
+}
 
 // Empty sleep bubbles drifting up from the cat's head (no letters).
 for (const [x, y, r] of [[742, 168, 17], [700, 116, 24], [646, 56, 32]] as const) {
